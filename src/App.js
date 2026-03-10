@@ -1,23 +1,23 @@
-import logo from './logo.svg';
-import './App.css';
+import "./App.css";
+import employeeData from "./data/employeeData";
+import StatCards from "./components/StatCards";
+import EmployeeGrid from "./components/EmployeeGrid";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
+    <div className="dashboard">
+      <header className="dashboard-header">
+        <div>
+          <h1 className="dashboard-title">Employee Dashboard</h1>
+          <p className="dashboard-subtitle">
+            Workforce Overview &middot; {employeeData.length} Employees
+          </p>
+        </div>
       </header>
+      <main className="dashboard-main">
+        <StatCards data={employeeData} />
+        <EmployeeGrid data={employeeData} />
+      </main>
     </div>
   );
 }
